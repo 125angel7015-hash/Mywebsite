@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compass — Smart Campus Digital Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- decorative dotted "map route" backdrop -->
+  <div class="route-backdrop" aria-hidden="true"></div>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-pin">📍</span>
+      <span class="brand-name">Compass</span>
+      <span class="brand-tag">Smart Campus Assistant</span>
+    </div>
+
+    <nav class="primary-nav" id="primaryNav">
+      <button class="nav-link active" data-target="home">Home</button>
+      <button class="nav-link" data-target="assistant">Assistant</button>
+      <button class="nav-link" data-target="classrooms">Classrooms</button>
+      <button class="nav-link" data-target="faculty">Faculty</button>
+      <button class="nav-link" data-target="events">Events &amp; Clubs</button>
+      <button class="nav-link" data-target="notices">Notices</button>
+      <button class="nav-link" data-target="resources">Resources</button>
+      <button class="nav-link" data-target="contact">Contact</button>
+    </nav>
+
+    <div class="header-controls">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark / light mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- ============ 1. HOME ============ -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Room B‑214 → this way. Prof. Rao → in office hours. Robotics Club → meets Thursday.</p>
+          <h1 class="hero-title">Stop wandering<br><span class="hero-title-accent">campus.</span> Start asking.</h1>
+          <p class="hero-sub">Compass centralizes classrooms, faculty, events, clubs, notices, and study resources into one assistant — so a five‑minute search becomes a five‑second answer.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-target="assistant">Ask Compass →</button>
+            <button class="btn btn-ghost" data-target="classrooms">Find a classroom</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Rooms mapped</span></div>
+            <div class="stat"><span class="stat-num">45</span><span class="stat-label">Faculty listed</span></div>
+            <div class="stat"><span class="stat-num">18</span><span class="stat-label">Active clubs</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 420" class="map-svg">
+            <g class="map-grid">
+              <line x1="0" y1="70" x2="420" y2="70"></line>
+              <line x1="0" y1="150" x2="420" y2="150"></line>
+              <line x1="0" y1="230" x2="420" y2="230"></line>
+              <line x1="0" y1="310" x2="420" y2="310"></line>
+              <line x1="90" y1="0" x2="90" y2="420"></line>
+              <line x1="190" y1="0" x2="190" y2="420"></line>
+              <line x1="290" y1="0" x2="290" y2="420"></line>
+              <line x1="390" y1="0" x2="390" y2="420"></line>
+            </g>
+            <path class="map-route" d="M60,380 C 60,300 40,260 90,230 S 190,190 190,150 S 260,90 320,70" />
+            <circle class="map-dot dot1" cx="60" cy="380" r="7"></circle>
+            <circle class="map-dot dot2" cx="190" cy="150" r="7"></circle>
+            <circle class="map-pulse" cx="320" cy="70" r="9"></circle>
+            <text x="330" y="60" class="map-label">YOU ARE HEADED HERE</text>
+            <text x="40" y="405" class="map-label">START</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-target="classrooms">
+          <span class="quick-icon">🏛️</span>
+          <h3>Classroom Finder</h3>
+          <p>Room numbers, buildings &amp; live availability.</p>
+        </button>
+        <button class="quick-card" data-target="faculty">
+          <span class="quick-icon">🧑‍🏫</span>
+          <h3>Faculty Directory</h3>
+          <p>Cabin numbers, office hours &amp; contact info.</p>
+        </button>
+        <button class="quick-card" data-target="events">
+          <span class="quick-icon">🎉</span>
+          <h3>Events &amp; Clubs</h3>
+          <p>What's happening on campus this week.</p>
+        </button>
+        <button class="quick-card" data-target="notices">
+          <span class="quick-icon">📌</span>
+          <h3>Notices</h3>
+          <p>Official announcements, pinned &amp; sorted.</p>
+        </button>
+        <button class="quick-card" data-target="resources">
+          <span class="quick-icon">📚</span>
+          <h3>Study Resources</h3>
+          <p>Notes, past papers &amp; subject links.</p>
+        </button>
+        <button class="quick-card" data-target="assistant">
+          <span class="quick-icon">💬</span>
+          <h3>Ask the Assistant</h3>
+          <p>Type any campus question, get an instant answer.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 2. AI ASSISTANT ============ -->
+    <section class="page" id="assistant">
+      <div class="section-head">
+        <p class="eyebrow">UI preview — replies are simulated</p>
+        <h2>Ask Compass anything</h2>
+        <p class="section-sub">"Where is B‑214?" · "Is Prof. Sharma free today?" · "Any notices about exams?"</p>
+      </div>
+
+      <div class="chat-shell">
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-msg bot">
+            <span class="chat-avatar">📍</span>
+            <div class="chat-bubble">
+              Hi! I'm Compass. Ask me about classrooms, faculty, events, clubs, notices, or study material.
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-suggestions" id="chatSuggestions">
+          <button class="chip" data-q="Where is room B-214?">Where is room B‑214?</button>
+          <button class="chip" data-q="Is Prof. Rao available today?">Is Prof. Rao available today?</button>
+          <button class="chip" data-q="Any upcoming events?">Any upcoming events?</button>
+          <button class="chip" data-q="Show me new notices">Show me new notices</button>
+        </div>
+
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Type your question…" autocomplete="off" />
+          <button type="submit" class="btn btn-primary chat-send">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ 3. CLASSROOM FINDER ============ -->
+    <section class="page" id="classrooms">
+      <div class="section-head">
+        <p class="eyebrow">120+ rooms mapped</p>
+        <h2>Classroom Finder</h2>
+        <p class="section-sub">Search by room number, building, or type.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="roomSearch" class="search-input" placeholder="Search e.g. B-214, Lab, Auditorium…" />
+        <select id="buildingFilter" class="filter-select">
+          <option value="all">All buildings</option>
+          <option value="A Block">A Block</option>
+          <option value="B Block">B Block</option>
+          <option value="C Block">C Block</option>
+          <option value="Main Block">Main Block</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="roomTable">
+          <thead>
+            <tr><th>Room</th><th>Building</th><th>Floor</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody><!-- injected by script.js --></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 4. FACULTY DIRECTORY ============ -->
+    <section class="page" id="faculty">
+      <div class="section-head">
+        <p class="eyebrow">45 faculty listed</p>
+        <h2>Faculty Directory</h2>
+        <p class="section-sub">Find a professor's cabin, department &amp; office hours.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="facultySearch" class="search-input" placeholder="Search by name or subject…" />
+        <select id="deptFilter" class="filter-select">
+          <option value="all">All departments</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Mathematics">Mathematics</option>
+        </select>
+      </div>
+
+      <div class="card-grid" id="facultyGrid"><!-- injected by script.js --></div>
+    </section>
+
+    <!-- ============ 5. EVENTS & CLUBS ============ -->
+    <section class="page" id="events">
+      <div class="section-head">
+        <p class="eyebrow">18 active clubs</p>
+        <h2>Events &amp; Clubs</h2>
+        <p class="section-sub">What's on, and where to sign up.</p>
+      </div>
+
+      <div class="tab-row">
+        <button class="pill-tab active" data-tab="eventsTab">Events</button>
+        <button class="pill-tab" data-tab="clubsTab">Clubs</button>
+      </div>
+
+      <div class="card-grid" id="eventsTab"><!-- injected --></div>
+      <div class="card-grid hidden" id="clubsTab"><!-- injected --></div>
+    </section>
+
+    <!-- ============ 6. NOTICES ============ -->
+    <section class="page" id="notices">
+      <div class="section-head">
+        <p class="eyebrow">Official &amp; time-stamped</p>
+        <h2>Notices &amp; Announcements</h2>
+        <p class="section-sub">Pinned notices stay on top.</p>
+      </div>
+      <div class="notice-board" id="noticeBoard"><!-- injected by script.js --></div>
+    </section>
+
+    <!-- ============ 7. STUDY RESOURCES ============ -->
+    <section class="page" id="resources">
+      <div class="section-head">
+        <p class="eyebrow">Notes · Papers · Links</p>
+        <h2>Study Resources</h2>
+        <p class="section-sub">Filter by semester.</p>
+      </div>
+
+      <div class="toolbar">
+        <select id="semFilter" class="filter-select">
+          <option value="all">All semesters</option>
+          <option value="Sem 3">Semester 3</option>
+          <option value="Sem 4">Semester 4</option>
+        </select>
+      </div>
+
+      <div class="card-grid" id="resourceGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ============ 8. CONTACT ============ -->
+    <section class="page" id="contact">
+      <div class="section-head">
+        <p class="eyebrow">We read everything</p>
+        <h2>Contact</h2>
+        <p class="section-sub">Report a wrong room number, suggest a feature, or just say hi.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <label>Name
+            <input type="text" name="name" required placeholder="Your name" />
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="you@campus.edu" />
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required placeholder="How can we help?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+
+        <div class="contact-info">
+          <div class="info-card">
+            <h3>Campus Help Desk</h3>
+            <p>Main Block, Ground Floor</p>
+            <p>helpdesk@compus.edu</p>
+            <p>Mon–Sat, 9:00 AM – 5:00 PM</p>
+          </div>
+          <div class="info-card">
+            <h3>Feedback</h3>
+            <p>Spotted an outdated room or notice? Tell us and we'll fix it within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Compass — Smart Campus Digital Assistant · Built as a college mini‑project.</p>
+  </footer>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
